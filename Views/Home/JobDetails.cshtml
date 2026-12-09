@@ -1,0 +1,60 @@
+@model CareerBridgeTJ.Models.Job
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="job-details-page">
+
+    <a asp-controller="Home" asp-action="Jobs" class="back-link">
+        ← Бозгашт ба ҷойҳои корӣ
+    </a>
+
+    <div class="job-details-card">
+
+        <span class="job-category">CAREERBRIDGE TJ</span>
+
+        <h1>@Model.Name</h1>
+
+        <p class="details-company">@Model.Company</p>
+
+        <div class="details-info">
+            <div>
+                <strong>📍 Ҷойгиршавӣ</strong>
+                <p>@Model.Location</p>
+            </div>
+
+            <div>
+                <strong>💼 Намуди кор</strong>
+                <p>@Model.WorkType</p>
+            </div>
+
+            <div>
+                <strong>🎓 Таҷриба</strong>
+                <p>@Model.Experience</p>
+            </div>
+
+            <div>
+                <strong>💰 Маош</strong>
+                <p>@Model.Salary</p>
+            </div>
+        </div>
+
+        <hr />
+
+        <h2>Дар бораи вазифа</h2>
+        <p>@Model.Description</p>
+
+        <h2>Талабот ба номзад</h2>
+        <p>@Model.Requirements</p>
+
+        <h2>Вазифаҳои асосӣ</h2>
+        <p>@Model.Responsibilities</p>
+
+        <button class="apply-button"
+                onclick="alert('Ин имконият ҳоло намунавӣ мебошад.')">
+            Фиристодани дархост
+        </button>
+
+    </div>
+</div>

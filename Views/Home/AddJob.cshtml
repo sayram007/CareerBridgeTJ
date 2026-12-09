@@ -1,0 +1,54 @@
+@model CareerBridgeTJ.Models.Job
+
+@{
+    ViewData["Title"] = "Илова кардани ҷойи корӣ";
+}
+
+<div class="add-job-page">
+    <div class="add-job-card">
+        <h1>Интишори ҷойи корӣ</h1>
+        <p>Маълумоти ҷойи кории худро пур кунед</p>
+
+        <form asp-controller="Home" asp-action="AddJob" method="post">
+
+            <label>Номи вазифа</label>
+            <input asp-for="Name" type="text" placeholder="Масалан: C# Developer" required />
+
+            <label>Номи ширкат</label>
+            <input asp-for="Company" type="text" placeholder="Номи ширкат" required />
+
+            <label>Ҷойгиршавӣ</label>
+            <input asp-for="Location" type="text" placeholder="Масалан: Хуҷанд" required />
+
+            <label>Намуди кор</label>
+            <select asp-for="WorkType">
+                <option value="Пурравақт">Пурравақт</option>
+                <option value="Нимавақт">Нимавақт</option>
+                <option value="Дуркор">Дуркор</option>
+                <option value="Таҷрибаомӯзӣ">Таҷрибаомӯзӣ</option>
+            </select>
+
+            <label>Маош</label>
+            <input asp-for="Salary" type="text" placeholder="Масалан: 4000 – 6000 сомонӣ" />
+
+            <label>Таҷрибаи зарурӣ</label>
+            <select asp-for="Experience">
+                <option value="Бе таҷриба">Бе таҷриба</option>
+                <option value="1–2 сол">1–2 сол</option>
+                <option value="3–5 сол">3–5 сол</option>
+                <option value="Зиёда аз 5 сол">Зиёда аз 5 сол</option>
+            </select>
+
+            <label>Тавсифи вазифа</label>
+            <textarea asp-for="Description" rows="4" required></textarea>
+
+            <label>Талабот ба номзад</label>
+            <textarea asp-for="Requirements" rows="4" required></textarea>
+
+            <label>Вазифаҳои асосӣ</label>
+            <textarea asp-for="Responsibilities" rows="4" required></textarea>
+
+            <button type="submit">Интишори эълон</button>
+        </form>
+    </div>
+</div>

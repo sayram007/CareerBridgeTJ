@@ -1,0 +1,338 @@
+@{
+    ViewData["Title"] = "Ҷойҳои корӣ";
+}
+
+<div class="jobs-page">
+
+    <section class="jobs-hero">
+        <span class="jobs-label">CAREERBRIDGE TJ</span>
+        <h1>Имконияти нави касбии худро пайдо кунед</h1>
+        <p>
+            Ҷойҳои корӣ, таҷрибаомӯзӣ ва имкониятҳои нави
+            рушди касбиро дар як ҷо пайдо намоед.
+        </p>
+
+        <div class="jobs-search">
+            <input type="text" id="jobSearch"
+                   placeholder="Номи касб ё вазифаро нависед..." />
+            <button onclick="filterJobs()">Ҷустуҷӯ</button>
+        </div>
+    </section>
+
+    <section class="jobs-content">
+
+        <div class="jobs-heading">
+        <a asp-controller="Home"
+   asp-action="AddJob"
+   class="add-job-link">
+    + Илова кардани ҷойи корӣ
+</a>
+            <div>
+                <h2>Ҷойҳои корӣ</h2>
+                <p>Имкониятҳои мувофиқро интихоб кунед</p>
+            </div>
+            <span id="jobCount">12 имконият</span>
+        </div>
+
+        <div class="jobs-filters">
+            <select id="categoryFilter" onchange="filterJobs()">
+                <option value="">Ҳамаи соҳаҳо</option>
+                <option value="IT">IT ва барномасозӣ</option>
+                <option value="Design">Дизайн</option>
+                <option value="Finance">Молия</option>
+                <option value="Marketing">Маркетинг</option>
+                <option value="Engineering">Муҳандисӣ</option>
+                <option value="Education">Маориф</option>
+            </select>
+
+            <select id="experienceFilter" onchange="filterJobs()">
+                <option value="">Ҳамаи сатҳҳо</option>
+                <option value="Без опыта">Бе таҷриба</option>
+                <option value="Стажировка">Таҷрибаомӯзӣ</option>
+                <option value="Опыт">Бо таҷриба</option>
+            </select>
+        </div>
+
+        <div class="jobs-grid" id="jobsGrid">
+
+            <article class="job-card" data-category="IT" data-experience="Без опыта">
+                <span class="job-category">IT</span>
+                <h3>Junior C# Developer</h3>
+                <p class="company">Технология ва барномасозӣ</p>
+                <div class="job-info">
+                    <span>📍 Душанбе</span>
+                    <span>💼 Пурра</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>4 000 – 6 000 сомонӣ</strong>
+                    <span>Бе таҷриба</span>
+                </div>
+               <a class="job-button"
+                asp-controller="Home"
+                asp-action="JobDetails"
+                asp-route-name="Junior C# Developer">
+                  Тафсилоти бештар
+                </a>
+            </article>
+
+            <article class="job-card" data-category="IT" data-experience="Опыт">
+                <span class="job-category">IT</span>
+                <h3>C++ Developer</h3>
+                <p class="company">Software Development</p>
+                <div class="job-info">
+                    <span>📍 Хуҷанд</span>
+                    <span>💼 Пурра</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>5 000 – 8 000 сомонӣ</strong>
+                    <span>Бо таҷриба</span>
+                </div>
+                   <a class="job-button"
+                  asp-controller="Home"
+                 asp-action="JobDetails"
+                 asp-route-name="C++ Developer">
+                Тафсилоти бештар
+                </a>
+            </article>
+
+            <article class="job-card" data-category="IT" data-experience="Стажировка">
+                <span class="job-category">IT</span>
+                <h3>Web Developer Intern</h3>
+                <p class="company">Digital Solutions</p>
+                <div class="job-info">
+                    <span>📍 Душанбе</span>
+                    <span>💼 Таҷрибаомӯзӣ</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>1 000 – 2 000 сомонӣ</strong>
+                    <span>Таҷрибаомӯзӣ</span> 
+                </div>
+                <a class="job-button"
+                    asp-controller="Home"
+                         asp-action="JobDetails"
+                         asp-route-name="Web Developer Intern">
+                          Тафсилоти бештар
+                     </a>
+            </article>
+            <article class="job-card" data-category="Design" data-experience="Опыт">
+                <span class="job-category">Дизайн</span>
+                <h3>Graphic Designer</h3>
+                <p class="company">Creative Studio</p>
+                <div class="job-info">
+                    <span>📍 Хуҷанд</span>
+                    <span>💼 Пурра</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>3 000 – 5 000 сомонӣ</strong>
+                    <span>Бо таҷриба</span>
+                </div>
+                <a class="job-button"
+                asp-controller="Home"
+                asp-action="JobDetails"
+                asp-route-name="Graphic Designer">
+                 Тафсилоти бештар
+                     </a>
+               </article>
+            <article class="job-card" data-category="Design" data-experience="Без опыта">
+                <span class="job-category">Дизайн</span>
+                <h3>UI/UX Designer</h3>
+                <p class="company">Digital Studio</p>
+                <div class="job-info">
+                    <span>📍 Душанбе</span>
+                    <span>💼 Дуркор</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>3 500 – 6 000 сомонӣ</strong>  
+                    <span>Бе таҷриба</span>
+                </div>
+                <a class="job-button"
+                asp-controller="Home"
+                   asp-action="JobDetails"
+                  asp-route-name="UI/UX Designer">
+                    Тафсилоти бештар
+                    </a>
+            </article>
+
+            <article class="job-card" data-category="Finance" data-experience="Опыт">
+                <span class="job-category">Молия</span>
+                <h3>Муҳосиб</h3>
+                <p class="company">Finance Group</p>
+                <div class="job-info">
+                    <span>📍 Хуҷанд</span>
+                    <span>💼 Пурра</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>3 000 – 4 500 сомонӣ</strong> 
+                    <span>Бо таҷриба</span>
+                </div>
+                <a class="job-button"
+                asp-controller="Home"
+                  asp-action="JobDetails"
+                 asp-route-name="Муҳосиб">
+                    Тафсилоти бештар
+                 </a>
+            </article>
+
+            <article class="job-card" data-category="Finance" data-experience="Стажировка">
+                <span class="job-category">Молия</span>
+                <h3>Ёрдамчии иқтисодчӣ</h3>
+                <p class="company">Business Center</p>
+                <div class="job-info">
+                    <span>📍 Душанбе</span>
+                    <span>💼 Таҷрибаомӯзӣ</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>1 500 – 2 500 сомонӣ</strong>  
+                    <span>Таҷрибаомӯзӣ</span>
+                </div>
+               <a class="job-button"
+                   asp-controller="Home"
+                   asp-action="JobDetails"
+             asp-route-name="Ёрдамчии иқтисодчӣ">
+                Тафсилоти бештар
+               </a>
+            </article>
+
+            <article class="job-card" data-category="Marketing" data-experience="Без опыта">
+                <span class="job-category">Маркетинг</span>
+                <h3>SMM Manager</h3>
+                <p class="company">Media Agency</p>
+                <div class="job-info">
+                    <span>📍 Хуҷанд</span>
+                    <span>💼 Дуркор</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>2 500 – 4 000 сомонӣ</strong>  
+                    <span>Бе таҷриба</span>
+                </div>
+               <a class="job-button"
+               asp-controller="Home"
+                asp-action="JobDetails"
+                asp-route-name="SMM Manager">
+                   Тафсилоти бештар
+                </a>
+            </article>
+
+            <article class="job-card" data-category="Marketing" data-experience="Опыт">
+                <span class="job-category">Маркетинг</span>
+                <h3>Marketing Specialist</h3>
+                <p class="company">Business Solutions</p>
+                <div class="job-info">
+                    <span>📍 Душанбе</span>
+                    <span>💼 Пурра</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>4 000 – 6 000 сомонӣ</strong>
+                    <span>Бо таҷриба</span>   Marketing Specialist
+                </div>
+               <a class="job-button"
+                 asp-controller="Home"
+                 asp-action="JobDetails"
+               asp-route-name="Marketing Specialist">
+               Тафсилоти бештар
+                   </a>
+            </article>
+
+            <article class="job-card" data-category="Engineering" data-experience="Опыт">
+                <span class="job-category">Муҳандисӣ</span>
+                <h3>Муҳандиси сохтмон</h3>
+                <p class="company">Construction Group</p>
+                <div class="job-info">
+                    <span>📍 Душанбе</span>
+                    <span>💼 Пурра</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>4 000 – 7 000 сомонӣ</strong>  
+                    <span>Бо таҷриба</span>
+                </div>
+                <a class="job-button"
+                    asp-controller="Home"
+                 asp-action="JobDetails"
+                asp-route-name="Муҳандиси сохтмон">
+                 Тафсилоти бештар
+                 </a>
+            </article>
+
+            <article class="job-card" data-category="Education" data-experience="Без опыта">
+                <span class="job-category">Маориф</span>
+                <h3>Омӯзгори забони англисӣ</h3>
+                <p class="company">Education Center</p>
+                <div class="job-info">
+                    <span>📍 Хуҷанд</span>
+                    <span>💼 Нимавақт</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>2 000 – 3 500 сомонӣ</strong>
+                    <span>Бе таҷриба</span>   
+                </div>
+                <a class="job-button"
+                     asp-controller="Home"
+               asp-action="JobDetails"
+                 asp-route-name="Омӯзгори забони англисӣ">
+               Тафсилоти бештар
+               </a>
+            </article>
+
+            <article class="job-card" data-category="Education" data-experience="Стажировка">
+                <span class="job-category">Маориф</span>
+                <h3>Ёрдамчии омӯзгор</h3>
+                <p class="company">Learning Center</p>
+                <div class="job-info">
+                    <span>📍 Хуҷанд</span>
+                    <span>💼 Таҷрибаомӯзӣ</span>
+                </div>
+                <div class="job-bottom">
+                    <strong>1 000 – 1 800 сомонӣ</strong>
+                    <span>Таҷрибаомӯзӣ</span> 
+                </div>
+                <a class="job-button"
+                  asp-controller="Home"
+                asp-action="JobDetails"
+                asp-route-name="Ёрдамчии омӯзгор">
+    Тафсилоти бештар
+</a>
+            </article>
+
+        </div>
+
+        <p id="noJobs" style="display:none; text-align:center; padding:30px;">
+            Ҷойи корӣ ёфт нашуд.
+        </p>
+
+    </section>
+</div>
+
+<script>
+    function filterJobs() {
+        const search = document.getElementById("jobSearch").value.toLowerCase();
+        const category = document.getElementById("categoryFilter").value;
+        const experience = document.getElementById("experienceFilter").value;
+
+        const cards = document.querySelectorAll(".job-card");
+        let count = 0;
+
+        cards.forEach(card => {
+            const text = card.innerText.toLowerCase();
+            const matchesSearch = text.includes(search);
+            const matchesCategory = !category || card.dataset.category === category;
+            const matchesExperience = !experience || card.dataset.experience === experience;
+
+            if (matchesSearch && matchesCategory && matchesExperience) {
+                card.style.display = "block";
+                count++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        document.getElementById("jobCount").innerText = count + " имконият";
+        document.getElementById("noJobs").style.display = count === 0 ? "block" : "none";
+    }
+
+    document.getElementById("jobSearch").addEventListener("input", filterJobs);
+
+    function showJob(name) {
+        alert("Маълумоти бештар дар бораи: " + name +
+              "\n\nИн эълон намунавӣ мебошад.");
+    }
+</script>
