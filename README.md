@@ -60,13 +60,13 @@ cd CareerBridgeTJ
 3. Restore the project packages:
 
 ```bash
-dotnet restore
+& "C:\Program Files\dotnet\dotnet.exe" restore
 ```
 
 4. Apply database migrations:
 
 ```bash
-dotnet ef database update
+& "C:\Program Files\dotnet\dotnet.exe" ef database update
 ```
 
 5. Run the application:
