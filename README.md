@@ -72,7 +72,7 @@ dotnet ef database update
 5. Run the application:
 
 ```bash
-dotnet run
+& "C:\Program Files\dotnet\dotnet.exe" run
 ```
 
 6. Open the local address shown in the terminal in your browser.
